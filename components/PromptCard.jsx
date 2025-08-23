@@ -21,6 +21,17 @@ const PromptCard = ({ post, handleTagClick, handleDelete, handleEdit }) => {
 
   }
 
+  const handleProfileCLick = () => {
+    console.log(post.creator._id);
+    console.log(session?.user.id);
+    if(post.creator._id === session?.user.id){
+      router.push("/profile");
+      return;
+    } 
+
+    router.push(`/profile/${post.creator._id}?name=${post.creator.userName}`)
+  }
+
 
   return (
     <div className='prompt_card'>
@@ -32,6 +43,7 @@ const PromptCard = ({ post, handleTagClick, handleDelete, handleEdit }) => {
             width={40}
             height={40}
             className='rounded-full object-contain'
+            onClick={handleProfileCLick}
           />
           <div className='flex flex-col'>
             <h3 className='font-satoshi text-sm font-semibold text-gray-500'>
@@ -50,7 +62,7 @@ const PromptCard = ({ post, handleTagClick, handleDelete, handleEdit }) => {
           <Image
             src={copy === post.prompt ? 
               '/assets/icons/tick.svg'
-              : 'assets/icons/copy.svg'
+              : '/assets/icons/copy.svg'
             }
             width={14}
             height={14}

@@ -1,3 +1,5 @@
+
+
 import Link from "next/link"
 
 const Form = ({ post, handleSubmit, submit, setPost, type }) => {
